@@ -16,7 +16,7 @@ Inspired by BDD, it provides an absolutely new way of writing acceptance, functi
 
 #### Contributions
 
-At Codeception we are glad to receive contributions from the community. If you want to send additions or fixes to the code or the documentation please check the [Contributing guide](https://github.com/Codeception/Codeception/blob/5.0.0/CONTRIBUTING.md).
+At Codeception we are glad to receive contributions from the community. If you want to send additions or fixes to the code or the documentation please check the [Contributing guide](https://github.com/Codeception/Codeception/blob/main/CONTRIBUTING.md).
 
 ### At a Glance
 
@@ -33,7 +33,7 @@ $I->click('New');
 $I->see('New Page');
 $I->submitForm('form#new_page', ['title' => 'Movie Review']);
 $I->see('page created'); // notice generated
-$I->see('Movie Review','h1'); // head of page of is our title
+$I->see('Movie Review','h1'); // head of page is our title
 $I->seeInCurrentUrl('pages/movie-review'); // slug is generated
 $I->seeInDatabase('pages', ['title' => 'Movie Review']); // data is stored in database
 ```
@@ -50,19 +50,20 @@ composer require "codeception/codeception" --dev
 
 ### Phar
 
-Download [codecept.phar](https://codeception.com/codecept.phar)
+Download `codecept.phar` from the [latest release](https://github.com/Codeception/Codeception/releases/latest).
+Phars of older versions are attached to their [releases](https://github.com/Codeception/Codeception/releases).
+The phar requires PHP 8.2 or newer.
 
 Copy it into your project.
 
-You can also make Codeception an executable and it put it into your `$PATH`, for instance:
+You can also make Codeception an executable and put it into your `$PATH`, for instance:
 
 ```
-wget https://codeception.com/codecept.phar
+wget https://github.com/Codeception/Codeception/releases/latest/download/codecept.phar
 
 chmod +x codecept.phar
 
 sudo mv codecept.phar /usr/local/bin/codecept
-
 ```
 
 You can then run Codecept in the command line using: `codecept bootstrap`, `codecept run`, etc
@@ -72,6 +73,8 @@ Run CLI utility:
 ```
 php codecept.phar
 ```
+
+Update it to the latest release of the same major version with `php codecept.phar self-update`.
 
 See also [Installation](https://codeception.com/install) | **[QuickStart](https://codeception.com/quickstart)**
 
@@ -92,4 +95,4 @@ This will create a default directory structure and default test suites.
 The documentation source files can be found at https://github.com/Codeception/codeception.github.com/tree/master/docs/.
 
 ## License
-[MIT](https://github.com/Codeception/Codeception/blob/master/LICENSE)
+[MIT](https://github.com/Codeception/Codeception/blob/main/LICENSE)

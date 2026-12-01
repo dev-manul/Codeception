@@ -11,6 +11,7 @@ use Codeception\Test\Descriptor;
 use Codeception\Test\Interfaces\Dependent;
 use Codeception\Test\Test;
 use Codeception\Test\TestCaseWrapper;
+use PHPUnit\Event\Facade;
 use PHPUnit\Framework\IncompleteTestError;
 use PHPUnit\Framework\SkippedTestError;
 use PHPUnit\Framework\SkippedWithMessageException;
@@ -140,12 +141,12 @@ class Suite
         }
 
         $queue = [];
-        $hashes = [];
+        $ids = [];
         foreach ($tests as $test) {
-            if (in_array(spl_object_hash($test), $hashes, true)) {
+            if (in_array(spl_object_id($test), $ids, true)) {
                 continue;
             }
-            $hashes[] = spl_object_hash($test);
+            $ids[] = spl_object_id($test);
             $queue[] = $test;
         }
         $this->tests = $queue;
@@ -246,8 +247,22 @@ class Suite
             $cliParameters [] = '--disallow-test-output';
         }
 
-        $cliConfiguration = (new Builder())->fromParameters($cliParameters);
+        // emitter must be injected in PHPUnit >= 13.4
+        if (version_compare(PHPUnitVersion::series(), '13.4', '<')) {
+            $builder = new Builder();
+        } else {
+            $emitter = Facade::emitter();
+            $builder = new Builder($emitter);
+        }
+
+        $cliConfiguration = $builder->fromParameters($cliParameters);
         $xmlConfiguration = DefaultConfiguration::create();
-        Registry::init($cliConfiguration, $xmlConfiguration);
+
+        // emitter must be injected in PHPUnit >= 13.4
+        if (version_compare(PHPUnitVersion::series(), '13.4', '<')) {
+            Registry::init($cliConfiguration, $xmlConfiguration);
+        } else {
+            Registry::init($cliConfiguration, $xmlConfiguration, $emitter);
+        }
     }
 }

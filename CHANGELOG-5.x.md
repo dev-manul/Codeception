@@ -1,3 +1,23 @@
+#### 5.3.7
+
+* Fix compatibility with phpunit 13.4 by @W0rma in #6953
+
+#### 5.3.6
+
+* Prevent serialization of non-backed enums by @innerfly in #6796
+* Fix cs by @W0rma in #6930
+* Fix typo in Debug::debug() docblock by @rhuijts in #6934
+* Update Configuration.php: Minor rewording of error message by @ThomasLandauer in #6936
+* Improve handling of coverage exclude option on PHPUnit 11+ by @marcovtwout in #6937
+* Add support for phpunit/php-code-coverage 14.0 by @michalbundyra in #6938
+* catch general Throwable for before test execution code by @applyACS in #6929
+* Support for Variadic parameters by @mvvelde in #6932
+* Fix compatibility with sebastian/diff v8.3.0 + v9.0.0 by @W0rma in #6941
+* Migrate internal tests to the canonical v5 Support layout by @TavoNiievez in #6943
+* Fix `ArgumentCountError` in ReportPrinter when test names contain `%` characters by @Fahl-Design in #6927
+* Minor: More details about `codecept run -g failed` by @ThomasLandauer in #6926
+* Bump actions/checkout and actions/cache by @W0rma in #6948
+
 #### 5.3.5
 
 * PHP 8.5: Avoid accessing deprecated $http_response_header by @W0rma in #6924
@@ -104,7 +124,7 @@
 * Support symfony 7 by @W0rma in #6723
 * Avoid infinite loop while waiting for all running tests to finish by @MarcelBolten in #6710
 * Add missing "Attribute::IS_REPEATABLE" to DataProvider attribute by @Fahl-Design in #6715
-* Support binary data intest examples by @pongee in #6708
+* Support binary data in test examples by @pongee in #6708
 * Improve rendering of $I->assertThat step by @jtheuerkauf in #6719
 
 #### 5.0.12
@@ -345,7 +365,7 @@ Summary of all differences from Codeception 4
 * Custom reporters implementing TestListener are no longer supported and must be converted to Extensions
 * Tests of all formats are reported as useless if they perform no assertions and `reports_useless_tests` setting is enabled
 * Added path_coverage setting to enable path and branch coverage #6158 by @s0lus
-* Added optional value to `fail-fast` option (#6275) by #Verest
+* Added optional value to `fail-fast` option (#6275) by @Verest
 * Module after and failed hooks are executed in reverse order (#6062) by WillemHoman
 * Removed `JSON` and `TAP` loggers
 * Removed code coverage blacklist functionality

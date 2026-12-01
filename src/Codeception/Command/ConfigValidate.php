@@ -18,12 +18,12 @@ use function codecept_root_dir;
 
 /**
  * Validates and prints Codeception config.
- * Use it do debug Yaml configs
+ * Use it to debug Yaml configs
  *
  * Check config:
  *
- * * `codecept config`: check global config
- * * `codecept config Unit`: check suite config
+ * * `codecept config:validate`: check global config
+ * * `codecept config:validate Unit`: check suite config
  *
  * Load config:
  *
@@ -34,7 +34,6 @@ use function codecept_root_dir;
  *
  * * `codecept config:validate -o "settings: shuffle: true"`: enable shuffle
  * * `codecept config:validate -o "settings: lint: false"`: disable linting
- * * `codecept config:validate -o "reporters: report: \Custom\Reporter" --report`: use custom reporter
  *
  */
 #[AsCommand(
@@ -70,7 +69,6 @@ class ConfigValidate extends Command
 
         $output->write("Validating global config... ");
         $config = $this->getGlobalConfig();
-        $output->writeln($input->getOption('override'));
         if (!empty($input->getOption('override'))) {
             $config = $this->overrideConfig($input->getOption('override'));
         }
@@ -89,6 +87,16 @@ class ConfigValidate extends Command
         $output->writeln('');
 
         $output->writeln("<info>Available suites</info>: " . implode(', ', $suites));
+
+        if ($suites === [] && empty($config['include'])) {
+            $output->writeln('');
+            $output->writeln(sprintf(
+                '<error> Warning: no suites found in %s </error>',
+                Configuration::testsDir()
+            ));
+            $output->writeln('Run <info>codecept generate:suite <name></info> to create one.');
+            $output->writeln('');
+        }
 
         foreach ($suites as $suite) {
             $output->write("Validating suite <bold>{$suite}</bold>... ");
